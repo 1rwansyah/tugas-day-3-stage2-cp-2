@@ -1,11 +1,18 @@
-import express from 'express';
-import postroutes from './routes/post-route'; 
+import express from "express";
+import dotenv from "dotenv";
+import userRoutes from "./routes/user-route";
+import postRoutes from "./routes/post-route";
+
+dotenv.config();
 
 const app = express();
-const port = 1234;
+const PORT = Number(process.env.PORT) || 3000;
 
-app.use("/api/v1", postroutes);
+app.use(express.json());
 
-app.listen(port, () => {
-  console.log("Server is running on port", port);
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/posts", postRoutes);
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
